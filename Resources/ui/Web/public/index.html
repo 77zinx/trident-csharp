@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Trident Macro â€” C# development</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body class="locked">
+  <section id="license-gate" aria-labelledby="license-title">
+    <form id="license-form" autocomplete="off">
+      <img src="trident.png" width="48" height="48" alt="">
+      <h1 id="license-title">Trident Macro</h1>
+      <p class="help">Enter your free or paid key to unlock Trident.</p>
+      <label class="field-label"><span>License key</span>
+        <input type="password" id="license-key" placeholder="Paste your key" maxlength="256" autocomplete="off" spellcheck="false" required>
+      </label>
+      <div class="license-actions">
+        <button type="submit" class="button primary" id="license-verify">Check Key</button>
+        <button type="button" class="button" id="license-get" title="Open the Trident key page">Get Key</button>
+      </div>
+      <p id="license-status" role="status">Connecting to Trident…</p>
+      <button type="button" class="inline-link" id="license-retry" hidden>Retry saved key</button>
+    </form>
+  </section>
+  <header class="window-chrome" aria-label="Window controls">
+    <div class="window-controls">
+      <button type="button" class="window-control" id="window-minimize" aria-label="Minimize" title="Minimize"><span data-icon="window_minimize"></span></button>
+      <button type="button" class="window-control" id="window-maximize" aria-label="Maximize" title="Maximize"><span data-icon="window_maximize"></span></button>
+      <button type="button" class="window-control window-close" id="window-close" aria-label="Close Trident" title="Close Trident"><span data-icon="window_close"></span></button>
+    </div>
+  </header>
+  <div class="shell" inert>
+    <aside class="sidebar">
+      <div class="brand"><img src="trident.png" alt="" class="brand-logo"><div>Trident<span>Macro</span></div></div>
+      <nav aria-label="Main navigation">
+        <button class="nav-item active" data-page="fishing"><span class="nav-icon" data-icon="fish"></span><span>Fishing</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="client-state" id="client-state" role="status" data-kind="idle">Checking Roblox</div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon" data-icon="settings"></span><span>Settings</span></button>
+        <div class="connection">Made by 77zinx</div>
+      </div>
+    </aside>
+    <main id="workspace" tabindex="-1">
+      <section class="page active" id="fishing-page" aria-labelledby="fishing-title">
+        <header class="page-header">
+          <div class="fishing-heading"><h1 id="fishing-title">Fishing</h1><div class="phase-line" id="fishing-status" title="Macro stopped" role="status" aria-label="Macro stopped"><span class="phase-dot" id="phase-dot"></span><span id="phase-text">OFF</span></div></div>
+          <button class="quiet-button" data-offset-action="reattach_rod"><span data-icon="refresh"></span> Reattach</button>
+        </header>
+        <div class="rod-panel surface">
+          <div class="rod-info"><span class="eyebrow">Fishing rod<span id="rod-slot"></span></span><h2 id="rod-name">Not checked</h2></div>
+          <div class="start-controls"><button id="start-button" class="button primary" data-action="start_stop"><span data-icon="play"></span><span id="start-caption">Start macro</span></button></div>
+        </div>
+        <div class="section-heading"><h2>Stats</h2></div>
+        <div class="stats surface">
+          <div class="stat"><span>Caught</span><strong id="caught" class="accent">0</strong></div>
+          <div class="stat"><span>Lost</span><strong id="lost">0</strong></div>
+          <div class="stat"><span>Success rate</span><strong id="rate">0%</strong></div>
+          <div class="stat"><span>Totems used</span><strong id="totem-count">0</strong></div>
+          <div class="activity"><div class="progress-group"><span>Progress</span><div class="progress-track" role="progressbar" aria-label="Fishing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div><strong id="progress-value">â€”</strong></div><div><span>Phase</span><strong id="input-state">Idle</strong></div><div><span>Cast power</span><strong id="cast-power">â€”</strong></div></div>
+        </div>
+        <p class="connection-check" id="fishing-probe" role="status">Start with Roblox focused to equip your rod.</p>
+        <div class="accordion" id="fishing-options">
+          <button type="button" class="accordion-heading" aria-expanded="false" aria-controls="fishing-options-content"><span class="feature-icon" data-icon="fish"></span><span class="feature-copy"><strong>Fishing options</strong><small>Fishing mode, auto-equip and Lullaby</small></span><span class="chevron" data-icon="chevron"></span></button>
+          <div class="accordion-reveal" id="fishing-options-content" inert>
+            <div class="accordion-inner">
+              <div class="rod-mode"><div><label for="macro-mode">Fishing mode</label><p class="help" id="mode-help" aria-live="polite"></p></div><select id="macro-mode" aria-describedby="mode-help"><option value="active">Auto Fishing</option><option value="passive">Manual Casting</option></select></div>
+              <div class="rod-mode">
+                <label for="lullaby">Lullaby mode</label>
+                <select id="lullaby"><option data-mode="3">Resistant</option><option data-mode="1">Quickening</option><option data-mode="2">Strengthening</option><option data-mode="4">Fortuitous</option><option data-mode="0">Prismatic</option><option data-mode="0">Serenity</option></select>
+              </div>
+              <div class="rod-mode">
+                <label class="switch" aria-label="Auto-equip rod on start"><input type="checkbox" id="auto-equip" checked><span></span></label>
+                <label for="auto-equip" style="flex:1;margin-left:12px">Auto-equip rod on start</label>
+                <select id="equip-key" aria-label="Rod equip key"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option><option>P</option><option>Q</option><option>R</option><option>S</option><option selected>T</option><option>U</option><option>V</option><option>W</option><option>X</option><option>Y</option><option>Z</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>0</option></select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion casting-accordion" id="casting-accordion">
+          <button class="accordion-heading" aria-expanded="false" aria-controls="casting-content"><span class="feature-icon" data-icon="sliders"></span><span class="feature-copy"><strong>Casting, timing &amp; rod tuning</strong><small>Cast mode, delays and rod controls</small></span><span class="chevron" data-icon="chevron"></span></button>
+          <div class="accordion-reveal" id="casting-content" inert>
+            <div class="accordion-inner">
+              <div class="body-content" id="casting-fields"></div>
+              <div class="body-content">
+                <div class="section-heading"><h2>Rod tuning</h2><button class="small-button" id="save-tuning" data-action="tuning">Save tuning</button></div>
+                <div class="tune-grid" id="tuning-fields"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="appearance-page" aria-labelledby="appearance-title">
+        <header class="page-header"><h1 id="appearance-title">Appearance</h1><button class="small-button" data-action="appearance">Save appearance</button></header>
+        <div id="appearance-fields" class="surface settings-rows"></div>
+      </section>
+      <section class="page" id="settings-page" aria-labelledby="settings-title">
+        <header class="page-header"><h1 id="settings-title">Settings</h1></header>
+        <div class="section-heading top-heading"><h2>Key</h2></div>
+        <p id="license-info"></p>
+        <div class="section-heading"><h2>Hotkeys</h2></div>
+        <div id="hotkey-fields" class="surface settings-rows"></div>
+        <div class="section-heading"><h2>Configurations</h2></div>
+        <div class="surface settings-rows">
+          <div class="setting-row"><span>Saved configuration</span><select id="config-select" aria-label="Saved configuration"></select></div>
+          <div class="config-actions"><button class="button" data-action="config_load">Load</button><button class="button" data-action="config_save">Save</button><button class="button" data-action="config_new">New</button><button class="button" data-action="config_import">Import</button><button class="button" data-action="config_export">Export</button><button class="button danger-quiet" data-action="config_delete">Delete</button></div>
+          <button class="inline-link" data-action="configs_folder">Open configurations folder</button>
+        </div>
+        <div class="section-heading"><h2>Application</h2></div>
+        <div class="surface settings-rows">
+          <div class="setting-row"><span>Always on top</span><label class="switch" aria-label="Always on top"><input type="checkbox" id="always-top"><span></span></label></div>
+          <div class="setting-row"><span>Update another C# installation</span><div class="actions"><button class="small-button" data-offset-action="release_install">Install this version</button><button class="small-button" data-offset-action="release_restore">Restore backup</button></div></div>
+          <p class="help">Open a trusted extracted release and select your previous installation. Profiles and settings stay in place.</p>
+          <div class="setting-row"><span>Settings folder</span><button class="small-button" data-action="settings_folder">Open</button></div>
+          <div class="setting-row"><span>Compact C# controls</span><button class="small-button" data-action="native_ui">Open</button></div>
+        </div>
+      <details class="advanced-settings">
+        <summary>Advanced <span>Roblox connection and offsets</span></summary>
+        <header class="offsets-heading"><h2>Offsets</h2><button class="quiet-button" data-offset-action="offset_refresh"><span data-icon="refresh"></span> Refresh</button></header>
+        <div class="surface offsets-panel">
+          <div class="offsets-heading"><div><h2>Connection check</h2><p class="muted">Last checked: <span id="probe-time">&ndash;</span></p></div><button class="button primary" data-offset-action="probe_connection">Check Roblox</button></div>
+          <div class="setting-row"><span>Running build</span><strong id="probe-build">&ndash;</strong></div>
+          <div class="setting-row"><span>Matching local file</span><strong id="probe-match">&ndash;</strong></div>
+          <div class="setting-row"><span>Connection status</span><strong id="probe-status">Not checked</strong></div>
+          <p class="probe-detail" id="probe-detail" role="status">Open Fisch and click Check Roblox to validate your local offsets.</p>
+          <p id="probe-missing" class="help" hidden></p>
+        </div>
+        <div class="surface offsets-panel">
+          <div class="offsets-heading"><div><h2>Local library</h2><p class="muted">Local files take priority. Online lookup is optional.</p></div><button class="button primary" data-offset-action="offset_import">Import JSON</button></div>
+          <div class="setting-row"><label for="offset-version">Saved build</label><select id="offset-version" disabled></select></div>
+          <div class="offset-grid"><div><span class="eyebrow">Categories</span><strong id="offset-categories">&ndash;</strong></div><div><span class="eyebrow">Entries</span><strong id="offset-count">&ndash;</strong></div><div><span class="eyebrow">Zero entries</span><strong id="offset-zeroes">&ndash;</strong></div></div>
+          <div class="setting-row"><span>Fetch missing builds from OpenMacro</span><label class="switch" aria-label="Online offsets"><input type="checkbox" id="online-offsets"><span></span></label></div>
+          <p class="help">When enabled, connection checks send the build ID to OpenMacro or its fallback. Only verified exact matches are saved.</p>
+          <p class="help">Missing builds can be imported from a second local folder after the connection check passes. Existing files are preserved.</p>
+          <p class="help" id="offset-source" style="overflow-wrap:anywhere">No secondary folder</p>
+          <div class="actions"><button class="small-button" data-offset-action="offset_source">Choose folder</button><button class="small-button" data-offset-action="offset_clear">Disconnect folder</button></div>
+          <p class="help" id="offset-validation">Waiting for the local library.</p>
+          <div class="actions"><button class="small-button" data-offset-action="offset_folder">Open offsets folder</button></div>
+        </div>
+        <div class="surface offsets-panel offset-status" role="status"><p id="offset-message">Files are checked for JSON structure only, not whether their values work in the game.</p></div>
+      </details>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <dialog id="confirm-dialog"><form method="dialog" id="dialog-form"><h2 id="dialog-title"></h2><p id="dialog-description"></p><input id="dialog-input" type="text" autocomplete="off" hidden><div class="dialog-actions"><button class="button" value="cancel">Cancel</button><button class="button primary" value="confirm" id="dialog-confirm">Confirm</button></div></form></dialog>
+  </div>
+</body>
+</html>
+
+
+
+
+
+
+

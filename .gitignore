@@ -1,0 +1,11 @@
+*.exe
+*.dll
+*.sig
+*.log
+*.bin
+*.pfx
+*.key
+.env*
+Resources/settings/
+Resources/runtime/Host.build.cs
+Trident-CSharp-Build.txt
